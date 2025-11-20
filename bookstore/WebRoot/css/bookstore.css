@@ -1,0 +1,189 @@
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+    color: #333;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    padding: 30px 40px;
+    box-sizing: border-box;
+}
+
+
+.page-header {
+    text-align: center;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 2.8em;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 20px;
+
+    background: linear-gradient(45deg, #094689, #007bff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.main-nav {
+    margin-bottom: 25px;
+}
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #007bff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    margin: 0 10px;
+    transition: all 0.2s ease-in-out;
+}
+.nav-link:hover {
+    background-color: #e8f4ff;
+    color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+}
+.search-input {
+    font-size: 1em;
+    padding: 12px 18px;
+    width: 350px;
+    border: 2px solid #ddd;
+    border-right: none;
+    border-radius: 50px 0 0 50px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+.search-input::placeholder { color: #999; }
+.search-input:focus {
+    border-color: #007bff;
+    z-index: 1;
+}
+.search-button {
+    font-size: 1em;
+    padding: 12px 30px;
+    background-color: #007bff;
+    color: white;
+    font-weight: 500;
+    border: 2px solid #007bff;
+    border-radius: 0 50px 50px 0;
+    cursor: pointer;
+    margin-left: -1px;
+    transition: background-color 0.2s ease;
+}
+.search-button:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.page-content .tb-book {
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: none;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.tb-book {
+    border-collapse: collapse;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.tb-book th {
+    background-color: #4a5568;
+    color: #ffffff;
+    padding: 16px 15px;
+    text-align: left;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.tb-book td {
+    background-color: #ffffff;
+    padding: 12px 15px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+}
+.tb-book tr:nth-child(even) td { background-color: #f8f9fa; }
+.tb-book tr:hover td {
+    background-color: #e8f4ff;
+    cursor: pointer;
+}
+.tb-book tr:last-child td { border-bottom: none; }
+.tb-book .cell-center { text-align: center; }
+
+
+.book-form {
+    max-width: 500px; /
+    margin: 40px auto;
+    padding-left: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+.form-group {
+    margin-bottom: 20px;
+    width: 90%
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.15);
+}
+
+
+.form-submit-button {
+    display: block;
+    width: 90%;
+    padding: 14px;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.form-submit-button:hover {
+    background-color: #0056b3;
+}

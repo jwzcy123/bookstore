@@ -1,0 +1,98 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>西大网上书城</title>
+    <link rel="stylesheet" href="css/bookstore.css" />
+    <style>
+        .captcha-container {
+            margin: 10px 0;
+        }
+        .captcha-img {
+            vertical-align: middle;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+        .captcha-input {
+            width: 80px;
+        }
+    </style>
+</head>
+<body>
+<center>
+    <br><h1>欢迎访问西大网上书城</h1>
+    <br><br>
+    <div>
+        <form action="./login" method="post" autocomplete="off">
+            用户: <input type="text"
+                         name="user"
+                         autocomplete="username"><br><br>
+            密码: <input type="password"
+                         name="pass"
+                         autocomplete="off"
+                         readonly
+                         onfocus="this.removeAttribute('readonly');"><br><br>
+
+            <!-- 新增：验证码 -->
+            <div class="captcha-container">
+                验证码:
+                <input type="text"
+                       name="captcha"
+                       class="captcha-input"
+                       placeholder="验证码"
+                       maxlength="4"
+                       required
+                       autocomplete="off">
+                <img src="./captcha"
+                     class="captcha-img"
+                     id="captchaImg"
+                     alt="验证码"
+                     title="点击刷新验证码"
+                     width="120"
+                     height="40">
+                <a href="javascript:void(0);" onclick="refreshCaptcha()">刷新</a>
+            </div>
+            <br>
+
+            <input type="submit" value="登 录">
+        </form>
+        <br>
+        <a href="register.html">没有账号？去注册</a>
+    </div>
+</center>
+
+<script>
+    // 刷新验证码
+    function refreshCaptcha() {
+        document.getElementById('captchaImg').src = './captcha?t=' + new Date().getTime();
+    }
+
+    // 点击图片也能刷新
+    document.getElementById('captchaImg').onclick = refreshCaptcha;
+
+    // 显示错误和成功消息
+    const urlParams = new URLSearchParams(window.location.search);
+    const error = urlParams.get('error');
+    const msg = urlParams.get('msg');
+
+    const messages = {
+        '1': '用户名或密码不能为空',
+        '2': '用户名或密码错误',
+        '3': '系统错误，请稍后重试',
+        '4': '验证码错误或已过期',  // 新增
+        'success': '注册成功，请登录',
+        'logout': '您已成功登出'
+    };
+
+    if (error && messages[error]) {
+        alert(messages[error]);
+        refreshCaptcha();  // 错误时自动刷新验证码
+    }
+    if (msg && messages[msg]) {
+        alert(messages[msg]);
+    }
+</script>
+
+</body>
+</html>
